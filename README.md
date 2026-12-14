@@ -112,13 +112,13 @@ python study1.py --mode render --focal runs/wm_s0:0 --partner_spec random --out 
 python study1.py --mode eval --focal runs/wm_s0:0 --partner_spec runs/wm_s2:1 --seed 123 --out eval_cross/on_f0_p2.json
 ```
 
-集計用のスクリプトは `analysis/` にある（Colabのセルとしても使える）。
+集計用のスクリプトはリポジトリの直下にある（Colabのセルとしても使える）。
 
 | ファイル | 内容 |
 | --- | --- |
-| `analysis/compare_on_off.py` | 他者予測あり・なしのシードごとの比較表と図 |
-| `analysis/crossplay.py` | 3×3のシード交差評価（移動コスト0.02） |
-| `analysis/crossplay_cost010.py` | 同じく移動コスト0.1 |
+| `compare_on_off.py` | 他者予測あり・なしのシードごとの比較表と図 |
+| `crossplay.py` | 3×3のシード交差評価（移動コスト0.02） |
+| `crossplay_cost010.py` | 同じく移動コスト0.1 |
 
 ## Phase 2：小さく育てて大きく試す（`phase2.py`）
 
@@ -136,6 +136,20 @@ python phase2.py --mode eval --size 10 --n_wood 32 --trial_len 120 --focal runs_
 
 追加の指標：`partner_visible0`（相方が視界に入っていた歩の割合）、`overlap`（2体が歩いたマスの重なり）。
 Colabでは `firewood_phase2_colab.ipynb` を使う（保存先は `MyDrive/firewood_phase2/`）。
+
+## 評価結果のファイル
+
+Study 1・2 の評価結果（JSON）を、条件ごとのフォルダに置いている。学習済みモデル（`.pt`）は大きいので含めない。
+
+| フォルダ | 中身 |
+| --- | --- |
+| `eval/` | 他者予測あり・移動コスト0.02。学習時の相方と入れ替えた相方での評価（3シード） |
+| `eval_nop/` | 他者予測なし（`--other_coef 0`）で同じ評価 |
+| `eval_c010/` | 他者予測あり・移動コスト0.1で同じ評価 |
+| `eval_cross/` | シードをまたいだ組み合わせ（あり＝`on_`、なし＝`off_`）。`f`は注目個体のシード、`p`は相方のシード |
+| `eval_cross_c010/` | 同じく移動コスト0.1（ありのみ） |
+
+ファイル名の `wmFocal` は世界モデル育ち、`rndFocal` はランダム育ちの個体。`_x_wm` は世界モデルの相方、`_x_random` はランダムウォークの相方。
 
 ## 出力
 
@@ -155,5 +169,6 @@ Colabでは `firewood_phase2_colab.ipynb` を使う（保存先は `MyDrive/fire
 - シード数の追加
 
 ## ライセンス
+
 
 MIT License（`LICENSE` を参照）
